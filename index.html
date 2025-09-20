@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JRISE Overseas Subsidiary Management System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Check if Chart.js is loaded correctly
+        window.addEventListener('load', function() {
+            if (typeof Chart !== 'undefined') {
+                console.log('Chart.js loaded successfully');
+            } else {
+                console.error('Chart.js not loaded');
+            }
+        });
+        
+
+        
+
+    </script>
+</head>
+<body>
+    <div class="container">
+        <!-- 顶部导航栏 -->
+        <header class="header">
+            <div class="header-left">
+                <div class="logo">
+                    <span class="logo-text">JRISE</span>
+                    <span class="logo-subtitle">Overseas Subsidiary Management System | JRISE</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=40&h=40&fit=crop&crop=face" alt="David Wilson">
+                    </div>
+                    <span class="user-name">David Wilson</span>
+                    <span class="user-role">Manager</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <!-- 左侧边栏 -->
+            <aside class="sidebar">
+                <div class="menu-section">
+                    <nav class="menu">
+                        <a href="#" class="menu-item active" data-view="homepage">
+                            <i class="fas fa-home"></i>
+                            <span>Homepage</span>
+                        </a>
+                        <div class="menu-group" data-view="client-analysis">
+                            <div class="menu-group-header">
+                            <i class="fas fa-user-friends"></i>
+                                <span>Client Analysis</span>
+                                <i class="fas fa-chevron-down menu-toggle"></i>
+                            </div>
+                            <div class="client-list-menu">
+                                <a href="#" class="client-menu-item" data-client="abc-corp" onclick="showClientDetail('abc-corp')">
+                                    <div class="client-avatar-small">ABC</div>
+                                    <span>ABC Corporation</span>
+                                </a>
+                                <a href="#" class="client-menu-item disabled">
+                                    <div class="client-avatar-small">TS</div>
+                                    <span>Tech Solutions Ltd</span>
+                                </a>
+                                <a href="#" class="client-menu-item disabled">
+                                    <div class="client-avatar-small">GT</div>
+                                    <span>Global Trade Inc</span>
+                                </a>
+                                <a href="#" class="client-menu-item disabled">
+                                    <div class="client-avatar-small">DI</div>
+                                    <span>Digital Innovations Co</span>
+                                </a>
+                                <a href="#" class="client-menu-item disabled">
+                                    <div class="client-avatar-small">AL</div>
+                                    <span>Asia Logistics Group</span>
+                                </a>
+                                <a href="#" class="client-menu-item disabled">
+                                    <div class="client-avatar-small">EE</div>
+                                    <span>European Enterprises</span>
+                                </a>
+                                <a href="#" class="client-menu-item disabled">
+                                    <div class="client-avatar-small">PS</div>
+                                    <span>Pacific Shipping Corp</span>
+                                </a>
+                                <a href="#" class="client-menu-item disabled">
+                                    <div class="client-avatar-small">NA</div>
+                                    <span>North America Trade</span>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="menu-group" data-view="project-analysis">
+                            <div class="menu-group-header">
+                                <i class="fas fa-project-diagram"></i>
+                                <span>Project Analysis</span>
+                                <i class="fas fa-chevron-down menu-toggle"></i>
+                            </div>
+                            <div class="project-list-menu">
+                                <a href="#" class="project-menu-item disabled">
+                                    <div class="project-icon-small"><i class="fas fa-shipping-fast"></i></div>
+                                    <span>Logistics Optimization</span>
+                                </a>
+                                <a href="#" class="project-menu-item disabled">
+                                    <div class="project-icon-small"><i class="fas fa-chart-line"></i></div>
+                                    <span>Sales Analytics Platform</span>
+                                </a>
+                                <a href="#" class="project-menu-item disabled">
+                                    <div class="project-icon-small"><i class="fas fa-shield-alt"></i></div>
+                                    <span>Security Enhancement</span>
+                                </a>
+                                <a href="#" class="project-menu-item disabled">
+                                    <div class="project-icon-small"><i class="fas fa-cloud"></i></div>
+                                    <span>Cloud Migration</span>
+                                </a>
+                                <a href="#" class="project-menu-item disabled">
+                                    <div class="project-icon-small"><i class="fas fa-mobile-alt"></i></div>
+                                    <span>Mobile App Development</span>
+                                </a>
+                                <a href="#" class="project-menu-item disabled">
+                                    <div class="project-icon-small"><i class="fas fa-database"></i></div>
+                                    <span>Data Warehouse Setup</span>
+                                </a>
+                            </div>
+                        </div>
+                        <a href="#" class="menu-item" data-view="business-analysis">
+                            <i class="fas fa-users"></i>
+                            <span>Staff Report</span>
+                        </a>
+                        <a href="#" class="menu-item" data-view="system-setting">
+                            <i class="fas fa-cog"></i>
+                            <span>System Setting</span>
+                        </a>
+                    </nav>
+                </div>
+
+                <!-- 聊天助手 -->
+                <div class="chat-assistant">
+                    <div class="chat-bubble">
+                        <span>Good morning, David!</span>
+                    </div>
+                    <div class="chat-character">
+                        <div class="character-avatar">
+                            <img src="aiagent.png" alt="AI Agent" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
+                        </div>
+                    </div>
+                    <button class="chat-button" onclick="openAIChat()">
+                        <span>Ask Question</span>
+                    </button>
+                </div>
+            </aside>
+
+            <!-- AI Agent对话框 -->
+            <div id="aiChatModal" class="ai-chat-modal">
+                <div class="ai-chat-container">
+                    <div class="ai-chat-header">
+                        <div class="ai-chat-avatar">
+                            <img src="aiagent.png" alt="AI Agent" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
+                        </div>
+                        <div class="ai-chat-info">
+                            <h3>AI AGENT</h3>
+                            <span class="ai-status">Online</span>
+                        </div>
+                        <button class="ai-chat-close" onclick="closeAIChat()">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="ai-chat-messages" id="aiChatMessages">
+                        <div class="ai-message">
+                            <div class="ai-message-avatar">
+                                <img src="aiagent.png" alt="AI Agent" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
+                            </div>
+                            <div class="ai-message-content">
+                                <p>Hello! I'm the AI AGENT for the JRISE system. How can I help you today?</p>
+                                <span class="ai-message-time">Now</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="ai-chat-input">
+                        <div class="ai-input-container">
+                            <input type="text" id="aiChatInput" placeholder="Type your message..." onkeypress="handleAIChatInput(event)">
+                            <button class="ai-send-button" onclick="sendAIMessage()">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                        <div class="ai-quick-questions">
+                            <button class="ai-quick-btn" onclick="sendQuickQuestion('How is today\'s business status?')">Today's Status</button>
+                            <button class="ai-quick-btn" onclick="sendQuickQuestion('Tell me about team progress')">Team Progress</button>
+                            <button class="ai-quick-btn" onclick="sendQuickQuestion('Are there any problem tasks?')">Problem Tasks</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 主内容区域：Dashboard -->
+            <main class="content dashboard-view">
+                <div class="content-header">
+                    <div class="header-top">
+                        <h1 class="page-title">Dashboard</h1>
+                        <div class="header-actions">
+                            <div class="search-box">
+                                <i class="fas fa-search"></i>
+                                <input type="text" placeholder="Search..." class="search-input" id="dashboardSearch">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 全局筛选器 -->
+                    <div class="filters dashboard-filters">
+                        <div class="filter-row">
+                            <div class="filter-left-section">
+                                <div class="period-selector" id="dashboardPeriodSelector">
+                                    <button class="period-btn" data-period="daily"><span>Daily</span></button>
+                                    <button class="period-btn active" data-period="weekly"><span>Weekly</span></button>
+                                    <button class="period-btn" data-period="monthly"><span>Monthly</span></button>
+                                </div>
+                                <select class="filter-select" id="filterRegion">
+                                    <option value="all">All Regions</option>
+                                    <option value="cn">China</option>
+                                    <option value="jp">Japan</option>
+                                    <option value="apac">APAC</option>
+                                    <option value="emea">EMEA</option>
+                                    <option value="na">North America</option>
+                                </select>
+                                <select class="filter-select" id="filterLine">
+                                    <option value="all">All Lines</option>
+                                    <option value="logistics">Logistics</option>
+                                    <option value="trade">Trade</option>
+                                    <option value="it-services">IT Services</option>
+                                </select>
+                            </div>
+                            <div class="date-range">
+                                <i class="fas fa-calendar-alt"></i>
+                                <span id="dashboardDateRange">2025-09-15 - 2025-09-22</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 顶部KPI卡片 -->
+                    <div class="info-card">
+                        <div class="card-header">
+                            <div class="card-title">
+                                <i class="fas fa-tachometer-alt"></i>
+                                <span>KPI Overview</span>
+                            </div>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="card-content">
+                            <div id="dashboardKpis" class="kpi-cards-grid"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dashboard 主体两列布局 -->
+                <div class="dashboard-layout">
+                    <div class="dashboard-left">
+                        <div class="info-card">
+                            <div class="card-header">
+                                <div class="card-title">
+                                    <i class="fas fa-triangle-exclamation"></i>
+                                    <span>Risk & Alerts</span>
+                                </div>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="card-content">
+                                <div id="dashboardRisks" class="risk-list"></div>
+                            </div>
+                        </div>
+
+                        <div class="info-card">
+                            <div class="card-header">
+                                <div class="card-title">
+                                    <i class="fas fa-users"></i>
+                                    <span>Top Customers</span>
+                                </div>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="card-content">
+                                <div id="topCustomersList" class="top-customers-list"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dashboard-right">
+
+                        <div class="info-card">
+                            <div class="card-header">
+                                <div class="card-title">
+                                    <i class="fas fa-chart-line"></i>
+                                    <span>Operations Dashboard</span>
+                                </div>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="card-content ops-dashboard">
+                                <!-- Operations KPIs Row -->
+                                <div class="ops-kpis-row">
+                                    <div class="ops-kpi-card">
+                                        <div class="ops-kpi-icon"><i class="fas fa-server"></i></div>
+                                        <div class="ops-kpi-value">99.2%</div>
+                                        <div class="ops-kpi-label">System Uptime</div>
+                                        <div class="ops-kpi-trend up">+0.1%</div>
+                                    </div>
+                                    <div class="ops-kpi-card">
+                                        <div class="ops-kpi-icon"><i class="fas fa-bolt"></i></div>
+                                        <div class="ops-kpi-value">1.2s</div>
+                                        <div class="ops-kpi-label">Avg Response</div>
+                                        <div class="ops-kpi-trend down">+0.1s</div>
+                                    </div>
+                                    <div class="ops-kpi-card">
+                                        <div class="ops-kpi-icon"><i class="fas fa-exclamation-triangle"></i></div>
+                                        <div class="ops-kpi-value">3</div>
+                                        <div class="ops-kpi-label">Active Incidents</div>
+                                        <div class="ops-kpi-trend down">-2</div>
+                                    </div>
+                                </div>
+
+                                <!-- Charts Grid -->
+                                <div class="ops-charts-grid">
+                                    <div class="chart-block">
+                                        <div class="chart-header">
+                                            <h4><i class="fas fa-user-clock"></i> Resource Utilization</h4>
+                                            <div class="chart-period">Last 7 Days</div>
+                                        </div>
+                                        <div class="chart-container"><canvas id="resourceUtilizationChart"></canvas></div>
+                                    </div>
+                                    
+                                    <div class="chart-block">
+                                        <div class="chart-header">
+                                            <h4><i class="fas fa-headset"></i> SLA Performance</h4>
+                                            <div class="chart-period">This Week</div>
+                                        </div>
+                                        <div class="chart-container"><canvas id="slaTrendChart"></canvas></div>
+                                    </div>
+
+                                    <div class="chart-block">
+                                        <div class="chart-header">
+                                            <h4><i class="fas fa-bug"></i> Incident Volume</h4>
+                                            <div class="chart-period">Last 30 Days</div>
+                                        </div>
+                                        <div class="chart-container"><canvas id="incidentVolumeChart"></canvas></div>
+                                    </div>
+
+                                    <div class="chart-block">
+                                        <div class="chart-header">
+                                            <h4><i class="fas fa-tachometer-alt"></i> Performance Metrics</h4>
+                                            <div class="chart-period">Real-time</div>
+                                        </div>
+                                        <div class="chart-container"><canvas id="performanceMetricsChart"></canvas></div>
+                                    </div>
+                                </div>
+
+                                <!-- Service Status Grid -->
+                                <div class="service-status-section">
+                                    <h4><i class="fas fa-list-check"></i> Service Status</h4>
+                                    <div class="service-status-grid" id="serviceStatusGrid">
+                                        <!-- Will be populated by JavaScript -->
+                                    </div>
+                                </div>
+
+                                <!-- Recent Activities -->
+                                <div class="ops-activities-section">
+                                    <h4><i class="fas fa-clock"></i> Recent Activities</h4>
+                                    <div class="ops-activities-list" id="opsActivitiesList">
+                                        <!-- Will be populated by JavaScript -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <!-- 主内容区域：Staff Report（保留原页面，作为“Staff Report”菜单） -->
+            <main class="content staff-report-view" style="display: none;">
+                <div class="content-header">
+                    <div class="header-top">
+                        <h1 class="page-title">Staff Report</h1>
+                        <div class="header-actions">
+                            <div class="search-box">
+                                <i class="fas fa-search"></i>
+                                <input type="text" placeholder="Search by staff name" class="search-input">
+                            </div>
+                            <div class="view-toggle">
+                                <button class="view-btn">
+                                    <i class="fas fa-list"></i>
+                                </button>
+                                <button class="view-btn active">
+                                    <i class="fas fa-th"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 筛选器区域 -->
+                    <div class="filters">
+                        <div class="filter-row">
+                            <div class="filter-left-section">
+                                <div class="period-selector">
+                                    <button class="period-btn">
+                                        <span>Daily</span>
+                                    </button>
+                                    <button class="period-btn active">
+                                        <span>Weekly</span>
+                                    </button>
+                                    <button class="period-btn">
+                                        <span>Monthly</span>
+                                    </button>
+                                </div>
+
+                            <div class="date-range">
+                                    <i class="fas fa-calendar-alt"></i>
+                                    <span>2025-09-15 - 2025-09-22</span>
+                            </div>
+                        </div>
+
+                        <div class="analysis-tabs">
+                            <button class="tab-button active">
+                                <i class="fas fa-building"></i>
+                                    <span>Department Report</span>
+                            </button>
+                            <button class="tab-button">
+                                <i class="fas fa-user"></i>
+                                    <span>Individual Report</span>
+                            </button>
+                        </div>
+                        </div>
+                    </div>
+
+                    <!-- 统计摘要 -->
+                    <div class="summary-stats">
+                        <div class="stat-item">
+                            <i class="fas fa-users"></i>
+                            <span class="stat-label">Total Staff</span>
+                            <span class="stat-value">10 People</span>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-check-square"></i>
+                            <span class="stat-label">Active Tasks</span>
+                            <span class="stat-value">18 Items</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 员工卡片列表 -->
+                <div class="staff-cards">
+                    <!-- 员工卡片 1 -->
+                    <div class="staff-card" onclick="showStaffDetail('emma-thompson')">
+                        <div class="staff-header">
+                            <div class="staff-avatar">
+                                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120&h=120&fit=crop&crop=face" alt="Emma Thompson">
+                            </div>
+                            <div class="staff-info">
+                                <h3 class="staff-name">Emma Thompson</h3>
+                                <p class="staff-details">
+                                    Project Manager • Supply Chain Management • Shanghai
+                                </p>
+                            </div>
+                        </div>
+                        <div class="ai-analysis">
+                            <div class="ai-bubble">
+                                <div class="ai-header">
+                                    <i class="fas fa-robot"></i>
+                                    <span>Activity Summary</span>
+                                </div>
+                                <p class="ai-text">
+                                    Completed Q4 budget reviews for 3 major projects, conducted 8 client calls regarding delivery timeline adjustments, and led 2 cross-departmental meetings on supply chain optimization. High productivity with 85% task completion rate.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 员工卡片 2 -->
+                    <div class="staff-card" onclick="showStaffDetail('grace-anderson')">
+                        <div class="staff-header">
+                            <div class="staff-avatar">
+                                <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=120&h=120&fit=crop&crop=face" alt="James Wilson">
+                            </div>
+                            <div class="staff-info">
+                                <h3 class="staff-name">James Wilson</h3>
+                                <p class="staff-details">
+                                    Senior Engineer • Development Department • Beijing
+                                </p>
+                            </div>
+                        </div>
+                        <div class="ai-analysis">
+                            <div class="ai-bubble">
+                                <div class="ai-header">
+                                    <i class="fas fa-robot"></i>
+                                    <span>Activity Summary</span>
+                                </div>
+                                <p class="ai-text">
+                                    Deployed 2 critical system updates, resolved 12 high-priority technical issues, and mentored 4 junior developers. Exceeded sprint goals by 20% while maintaining zero production incidents.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 员工卡片 3 -->
+                    <div class="staff-card" onclick="showStaffDetail('emma-thompson')">
+                        <div class="staff-header">
+                            <div class="staff-avatar">
+                                <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=120&h=120&fit=crop&crop=face" alt="Sophie Brown">
+                            </div>
+                            <div class="staff-info">
+                                <h3 class="staff-name">Sophie Brown</h3>
+                                <p class="staff-details">
+                                    UI Designer • Design Department • Shanghai
+                                </p>
+                            </div>
+                        </div>
+                        <div class="ai-analysis">
+                            <div class="ai-bubble">
+                                <div class="ai-header">
+                                    <i class="fas fa-robot"></i>
+                                    <span>Activity Summary</span>
+                                </div>
+                                <p class="ai-text">
+                                    Completed UI redesigns for 3 major features, conducted 5 user testing sessions, and created 15 new design components. Improved user satisfaction scores by 12% based on recent feedback.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 员工卡片 4 -->
+                    <div class="staff-card" onclick="showStaffDetail('sophie-brown')">
+                        <div class="staff-header">
+                            <div class="staff-avatar">
+                                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=120&h=120&fit=crop&crop=face" alt="Oliver Davis">
+                            </div>
+                            <div class="staff-info">
+                                <h3 class="staff-name">Oliver Davis</h3>
+                                <p class="staff-details">
+                                    Marketing Manager • Sales Department • Shanghai
+                                </p>
+                            </div>
+                        </div>
+                        <div class="ai-analysis">
+                            <div class="ai-bubble">
+                                <div class="ai-header">
+                                    <i class="fas fa-robot"></i>
+                                    <span>Activity Summary</span>
+                                </div>
+                                <p class="ai-text">
+                                    Generated 8 qualified leads, closed 3 new client contracts worth $2.1M, and launched 2 targeted marketing campaigns. Achieved 140% of weekly sales targets with strong client retention.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 员工卡片 5 -->
+                    <div class="staff-card" onclick="showStaffDetail('olivia-davis')">
+                        <div class="staff-header">
+                            <div class="staff-avatar">
+                                <img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=120&h=120&fit=crop&crop=face" alt="Charlotte Taylor">
+                            </div>
+                            <div class="staff-info">
+                                <h3 class="staff-name">Charlotte Taylor</h3>
+                                <p class="staff-details">
+                                    HR Manager • Human Resources • Beijing
+                                </p>
+                            </div>
+                        </div>
+                        <div class="ai-analysis">
+                            <div class="ai-bubble">
+                                <div class="ai-header">
+                                    <i class="fas fa-robot"></i>
+                                    <span>Activity Summary</span>
+                                </div>
+                                <p class="ai-text">
+                                    Conducted 6 employee performance reviews, organized 2 team-building workshops, and processed 4 new hire onboarding sessions. Employee satisfaction survey shows 18% improvement in team morale.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 员工卡片 6 -->
+                    <div class="staff-card" onclick="showStaffDetail('alexander-smith')">
+                        <div class="staff-header">
+                            <div class="staff-avatar">
+                                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=120&h=120&fit=crop&crop=face" alt="Alexander Smith">
+                            </div>
+                            <div class="staff-info">
+                                <h3 class="staff-name">Alexander Smith</h3>
+                                <p class="staff-details">
+                                    Data Scientist • Analytics Department • Beijing
+                                </p>
+                            </div>
+                        </div>
+                        <div class="ai-analysis">
+                            <div class="ai-bubble">
+                                <div class="ai-header">
+                                    <i class="fas fa-robot"></i>
+                                    <span>Activity Summary</span>
+                                </div>
+                                <p class="ai-text">
+                                    Built 2 predictive analytics models, processed 500GB of customer data, and delivered 3 strategic insights to executive team. Data accuracy improved by 25% through new validation algorithms.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 员工卡片 7 -->
+                    <div class="staff-card" onclick="showStaffDetail('benjamin-johnson')">
+                        <div class="staff-header">
+                            <div class="staff-avatar">
+                                <img src="https://images.unsplash.com/photo-1519345182560-3f2917c472ef?w=120&h=120&fit=crop&crop=face" alt="Benjamin Johnson">
+                            </div>
+                            <div class="staff-info">
+                                <h3 class="staff-name">Benjamin Johnson</h3>
+                                <p class="staff-details">
+                                    Quality Control Engineer • Quality Assurance • Yokohama
+                                </p>
+                            </div>
+                        </div>
+                        <div class="ai-analysis">
+                            <div class="ai-bubble">
+                                <div class="ai-header">
+                                    <i class="fas fa-robot"></i>
+                                    <span>Activity Summary</span>
+                                </div>
+                                <p class="ai-text">
+                                    Completed quality audits for 4 production lines, reduced defect rates by 15%, and implemented 3 process improvements. Successfully passed ISO 9001 compliance review with zero non-conformities.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 员工卡片 8 -->
+                    <div class="staff-card" onclick="showStaffDetail('william-wilson')">
+                        <div class="staff-header">
+                            <div class="staff-avatar">
+                                <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=120&h=120&fit=crop&crop=face" alt="Isabella Williams">
+                            </div>
+                            <div class="staff-info">
+                                <h3 class="staff-name">Isabella Williams</h3>
+                                <p class="staff-details">
+                                    Financial Analyst • Finance Department • Shenzhen
+                                </p>
+                            </div>
+                        </div>
+                        <div class="ai-analysis">
+                            <div class="ai-bubble">
+                                <div class="ai-header">
+                                    <i class="fas fa-robot"></i>
+                                    <span>Activity Summary</span>
+                                </div>
+                                <p class="ai-text">
+                                    Analyzed Q4 financial performance across 5 departments, identified $1.2M cost-saving opportunities, and prepared 3 investment proposals. Forecasting accuracy improved to 95% with new financial models.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 员工卡片 9 -->
+                    <div class="staff-card" onclick="showStaffDetail('james-martinez')">
+                        <div class="staff-header">
+                            <div class="staff-avatar">
+                                <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=120&h=120&fit=crop&crop=face" alt="Grace Anderson">
+                            </div>
+                            <div class="staff-info">
+                                <h3 class="staff-name">Grace Anderson</h3>
+                                <p class="staff-details">
+                                    Legal Manager • Legal Department • Kyoto
+                                </p>
+                            </div>
+                        </div>
+                        <div class="ai-analysis">
+                            <div class="ai-bubble">
+                                <div class="ai-header">
+                                    <i class="fas fa-robot"></i>
+                                    <span>Activity Summary</span>
+                                </div>
+                                <p class="ai-text">
+                                    Reviewed 8 major contracts, resolved 3 compliance issues, and completed legal due diligence for 2 partnerships. Reduced legal risks by 30% through proactive contract amendments and policy updates.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 员工卡片 10 -->
+                    <div class="staff-card" onclick="showStaffDetail('michael-garcia')">
+                        <div class="staff-header">
+                            <div class="staff-avatar">
+                                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=120&h=120&fit=crop&crop=face" alt="William Jones">
+                            </div>
+                            <div class="staff-info">
+                                <h3 class="staff-name">William Jones</h3>
+                                <p class="staff-details">
+                                    Security Engineer • IT Security Department • Chengdu
+                                </p>
+                            </div>
+                        </div>
+                        <div class="ai-analysis">
+                            <div class="ai-bubble">
+                                <div class="ai-header">
+                                    <i class="fas fa-robot"></i>
+                                    <span>Activity Summary</span>
+                                </div>
+                                <p class="ai-text">
+                                    Blocked 127 security threats, updated 6 security protocols, and conducted penetration testing on 3 critical systems. Achieved 99.8% system uptime while maintaining zero security breaches.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <!-- 客户分析视图 -->
+            <main class="content client-analysis-view" style="display: none;">
+                <div class="content-header">
+                    <h1 class="page-title">Client Analysis</h1>
+                </div>
+
+                <!-- 客户信息卡片 -->
+                <div class="client-card">
+                    <div class="client-header">
+                        <div class="client-logo">
+                            <div class="logo-icon">MeoLen</div>
+                        </div>
+                        <div class="client-info">
+                            <h2 class="client-name">ABC Corporation</h2>
+                            <div class="client-details">
+                                <span>Zhang Wei</span>
+                                <span>◎ Shanghai</span>
+                            </div>
+                        </div>
+                        <div class="client-date-controls">
+                            <select class="date-select">
+                                <option>Daily</option>
+                            </select>
+                            <div class="date-input">
+                                <label>Date</label>
+                                <input type="text" value="2025-09-22">
+                                <i class="fas fa-calendar"></i>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+                    <!-- 信息卡片区域 -->
+                    <div class="info-cards">
+                        <div class="left-column">
+                            <!-- Risk 卡片 -->
+                            <div class="info-card card-risk">
+                            <div class="card-header">
+                                <div class="card-title">
+                                    <div class="card-title-left">
+                                        <i class="fas fa-exclamation-triangle"></i>
+                                        <span>Recent Risk</span>
+                                    </div>
+                                    <span class="risk-count">5</span>
+                                </div>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="card-content">
+                                <div class="risk-list">
+                                    <div class="risk-item">
+                                        <div class="risk-info">
+                                            <h4 class="risk-title">Budget cut due to unexpected reallocation of funds to higher-priority corporate...</h4>
+                                            <div class="risk-meta">
+                                                <span class="risk-type">Financial</span>
+                                                <span class="risk-source">WeCom | Financial Management</span>
+                                                <span class="risk-date">15 Oct</span>
+                                </div>
+                            </div>
+                                        <div class="risk-actions">
+                                            <button class="btn-follow-up">Follow up</button>
+                                            <button class="btn-decline">Decline</button>
+                                            <button class="btn-show">Show</button>
+                                        </div>
+                        </div>
+
+                                    <div class="risk-item">
+                                        <div class="risk-info">
+                                            <h4 class="risk-title">Approval of the quarterly financial plan is delayed because of pending audits,...</h4>
+                                            <div class="risk-meta">
+                                                <span class="risk-type">Operational</span>
+                                                <span class="risk-source">WeCom | Financial Management</span>
+                                                <span class="risk-date">15 Oct</span>
+                                            </div>
+                                        </div>
+                                        <div class="risk-actions">
+                                            <button class="btn-follow-up">Follow up</button>
+                                            <button class="btn-decline">Decline</button>
+                                            <button class="btn-show">Show</button>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="risk-item">
+                                        <div class="risk-info">
+                                            <h4 class="risk-title">Key supplier contract renewal negotiations are stalled, potentially impacting supply...</h4>
+                                            <div class="risk-meta">
+                                                <span class="risk-type">Supply Chain</span>
+                                                <span class="risk-source">Teams | Procurement</span>
+                                                <span class="risk-date">22 Oct</span>
+                                            </div>
+                                        </div>
+                                        <div class="risk-actions">
+                                            <button class="btn-follow-up">Follow up</button>
+                                            <button class="btn-decline">Decline</button>
+                                            <button class="btn-show">Show</button>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="risk-item">
+                                        <div class="risk-info">
+                                            <h4 class="risk-title">Cybersecurity vulnerability detected in payment processing system requiring immediate...</h4>
+                                            <div class="risk-meta">
+                                                <span class="risk-type">Security</span>
+                                                <span class="risk-source">Slack | IT Security</span>
+                                                <span class="risk-date">18 Oct</span>
+                                            </div>
+                                        </div>
+                                        <div class="risk-actions">
+                                            <button class="btn-follow-up">Follow up</button>
+                                            <button class="btn-decline">Decline</button>
+                                            <button class="btn-show">Show</button>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="risk-item">
+                                        <div class="risk-info">
+                                            <h4 class="risk-title">Market volatility may affect Q4 revenue projections and client retention rates...</h4>
+                                            <div class="risk-meta">
+                                                <span class="risk-type">Market</span>
+                                                <span class="risk-source">Email | Business Strategy</span>
+                                                <span class="risk-date">25 Oct</span>
+                                            </div>
+                                        </div>
+                                        <div class="risk-actions">
+                                            <button class="btn-follow-up">Follow up</button>
+                                            <button class="btn-decline">Decline</button>
+                                            <button class="btn-show">Show</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Future 卡片 -->
+                        <div class="info-card card-future">
+                            <div class="card-header">
+                                <div class="card-title">
+                                    <i class="fas fa-calendar-alt"></i>
+                                    <span>Future Action</span>
+                                </div>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="card-content">
+                                <div class="future-intro">
+                                    <p>The future plan is to complete all September 2025 shipping reservations by September 30th, 2025 and provide the latest tariff rate data. Team members will work closely together to ensure tasks are completed on schedule.</p>
+                                </div>
+                                
+                                <div class="future-details">
+                                    <div class="milestone-section">
+                                        <h4><i class="fas fa-flag-checkered"></i> Milestones</h4>
+                                        <div class="milestone-timeline">
+                                            <div class="milestone-item">
+                                                <div class="milestone-date">Sep 15</div>
+                                                <div class="milestone-content">
+                                                    <h5>Shipping Reservations Complete</h5>
+                                                    <p>Confirmation and verification of all September 2025 shipping reservations</p>
+                                                </div>
+                                            </div>
+                                            <div class="milestone-item">
+                                                <div class="milestone-date">Sep 20</div>
+                                                <div class="milestone-content">
+                                                    <h5>Tariff Rate Data Update</h5>
+                                                    <p>Collection of latest tariff rate information and system implementation</p>
+                                                </div>
+                                            </div>
+                                            <div class="milestone-item">
+                                                <div class="milestone-date">Sep 25</div>
+                                                <div class="milestone-content">
+                                                    <h5>Final Confirmation & Verification</h5>
+                                                    <p>Accuracy verification and final check of all data</p>
+                                                </div>
+                                            </div>
+                                            <div class="milestone-item">
+                                                <div class="milestone-date">Sep 30</div>
+                                                <div class="milestone-content">
+                                                    <h5>Project Completion</h5>
+                                                    <p>Final report to customer and project closure</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="future-stats">
+                                        <div class="stat-box">
+                                            <div class="stat-icon">
+                                                <i class="fas fa-bullseye"></i>
+                                            </div>
+                                            <div class="stat-info">
+                                                <span class="stat-number">100%</span>
+                                                <span class="stat-label">Target Completion</span>
+                                            </div>
+                                        </div>
+                                        <div class="stat-box">
+                                            <div class="stat-icon">
+                                                <i class="fas fa-calendar-days"></i>
+                                            </div>
+                                            <div class="stat-info">
+                                                <span class="stat-number">15 Days</span>
+                                                <span class="stat-label">Remaining</span>
+                                            </div>
+                                        </div>
+                                        <div class="stat-box">
+                                            <div class="stat-icon">
+                                                <i class="fas fa-user-group"></i>
+                                            </div>
+                                            <div class="stat-info">
+                                                <span class="stat-number">6 People</span>
+                                                <span class="stat-label">Team Size</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="action-plan">
+                                        <h4><i class="fas fa-clipboard-list"></i> Action Plan</h4>
+                                        <div class="action-items">
+                                            <div class="action-item">
+                                                <i class="fas fa-check-circle"></i>
+                                                <span>Weekly progress meetings (every Wednesday)</span>
+                                            </div>
+                                            <div class="action-item">
+                                                <i class="fas fa-check-circle"></i>
+                                                <span>Continuous monitoring and countermeasures for risk factors</span>
+                                            </div>
+                                            <div class="action-item">
+                                                <i class="fas fa-check-circle"></i>
+                                                <span>Regular communication with customers</span>
+                                            </div>
+                                            <div class="action-item">
+                                                <i class="fas fa-check-circle"></i>
+                                                <span>Strengthening quality control processes</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        </div>
+                        
+                        <div class="right-column">
+                            <!-- KPI Tracking 卡片 -->
+                            <div class="info-card card-kpi">
+                                <div class="card-header">
+                                    <div class="card-title">
+                                        <i class="fas fa-tachometer-alt"></i>
+                                        <span>KPI Tracking</span>
+                                    </div>
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <div class="card-content kpi-content">
+                                    <div class="kpi-row">
+                                        <div class="kpi-metric">
+                                            <div class="metric-icon revenue">
+                                                <i class="fas fa-dollar-sign"></i>
+                                            </div>
+                                            <div class="metric-data">
+                                                <div class="metric-value">$864k</div>
+                                                <div class="metric-label">Monthly Revenue</div>
+                                                <div class="metric-progress">
+                                                    <div class="progress-bar">
+                                                        <div class="progress-fill revenue-fill" style="width: 72%"></div>
+                                                    </div>
+                                                    <span class="progress-text">72% of $1.2M target</span>
+                                                </div>
+                                            </div>
+                                            <div class="metric-trend up">
+                                                <i class="fas fa-arrow-up"></i>
+                                                <span>+8%</span>
+                                            </div>
+                                        </div>
+
+                                        <div class="kpi-metric">
+                                            <div class="metric-icon delivery">
+                                                <i class="fas fa-shipping-fast"></i>
+                                            </div>
+                                            <div class="metric-data">
+                                                <div class="metric-value">91%</div>
+                                                <div class="metric-label">On-time Delivery</div>
+                                                <div class="metric-progress">
+                                                    <div class="progress-bar">
+                                                        <div class="progress-fill delivery-fill" style="width: 91%"></div>
+                                                    </div>
+                                                    <span class="progress-text">Target: 95%</span>
+                                                </div>
+                                            </div>
+                                            <div class="metric-trend up">
+                                                <i class="fas fa-arrow-up"></i>
+                                                <span>+3%</span>
+                                            </div>
+                                        </div>
+
+                                        <div class="kpi-metric alert">
+                                            <div class="metric-icon tickets">
+                                                <i class="fas fa-exclamation-triangle"></i>
+                                            </div>
+                                            <div class="metric-data">
+                                                <div class="metric-value">22</div>
+                                                <div class="metric-label">Open Tickets</div>
+                                                <div class="metric-progress">
+                                                    <div class="progress-bar">
+                                                        <div class="progress-fill tickets-fill" style="width: 147%"></div>
+                                                    </div>
+                                                    <span class="progress-text">Target: ≤ 15</span>
+                                                </div>
+                                            </div>
+                                            <div class="metric-trend down">
+                                                <i class="fas fa-arrow-down"></i>
+                                                <span>-5</span>
+                                            </div>
+                                        </div>
+
+                                        <div class="kpi-metric warning">
+                                            <div class="metric-icon satisfaction">
+                                                <i class="fas fa-smile"></i>
+                                            </div>
+                                            <div class="metric-data">
+                                                <div class="metric-value">4.3/5</div>
+                                                <div class="metric-label">Customer Satisfaction</div>
+                                                <div class="metric-progress">
+                                                    <div class="progress-bar">
+                                                        <div class="progress-fill satisfaction-fill" style="width: 86%"></div>
+                                                    </div>
+                                                    <span class="progress-text">Target: 4.6/5</span>
+                                                </div>
+                                            </div>
+                                            <div class="metric-trend neutral">
+                                                <i class="fas fa-minus"></i>
+                                                <span>0%</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="kpi-chart">
+                                        <div class="chart-header">
+                                            <h4><i class="fas fa-chart-line"></i> Performance Trends</h4>
+                                        </div>
+                                        <div class="mini-charts">
+                                            <div class="mini-chart">
+                                                <div class="chart-title">Revenue (Last 6 months)</div>
+                                                <div class="chart-bars">
+                                                    <div class="bar" style="height: 60%"></div>
+                                                    <div class="bar" style="height: 75%"></div>
+                                                    <div class="bar" style="height: 65%"></div>
+                                                    <div class="bar" style="height: 80%"></div>
+                                                    <div class="bar" style="height: 70%"></div>
+                                                    <div class="bar active" style="height: 72%"></div>
+                                                </div>
+                                            </div>
+                                            <div class="mini-chart">
+                                                <div class="chart-title">Delivery Rate</div>
+                                                <div class="chart-bars">
+                                                    <div class="bar" style="height: 85%"></div>
+                                                    <div class="bar" style="height: 88%"></div>
+                                                    <div class="bar" style="height: 87%"></div>
+                                                    <div class="bar" style="height: 90%"></div>
+                                                    <div class="bar" style="height: 89%"></div>
+                                                    <div class="bar active" style="height: 91%"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        
+                            <!-- Key Activities 卡片 -->
+                            <div class="info-card card-activities">
+                            <div class="card-header">
+                                <div class="card-title">
+                                    <i class="fas fa-clipboard-check"></i>
+                                    <span>Key Activities</span>
+                                </div>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="card-content">
+                                <p>Today's main business for Company A involves handling all September shipping reservations and updating tariff rates. These tasks are currently in progress with multiple employees working together.</p>
+                                <div class="detailed-info">
+                                    <ul>
+                                        <li>September 2025 shipping reservations: Currently 85% complete, remaining 15% to be finished this week</li>
+                                        <li>Tariff rate updates: New rate database construction 90% complete</li>
+                                        <li>Team: 6 members total - 3 from Logistics, 2 from Trade, 1 from Systems</li>
+                                        <li>Progress: Weekly meetings held, strengthening coordination between departments</li>
+                                        <li>Quality control: Double-check system implemented at each stage</li>
+                                </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Background 卡片 -->
+                        <div class="info-card card-background">
+                            <div class="card-header">
+                                <div class="card-title">
+                                    <i class="fas fa-info-circle"></i>
+                                    <span>Background</span>
+                                </div>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="card-content">
+                                <div class="background-intro">
+                                    <p>ABC Corporation is a major manufacturing company headquartered in Shanghai, China, with electronics manufacturing and sales as its main business. We have built a stable partnership over 5 years since starting business, with average monthly transaction volume reaching approximately $2.5 million.</p>
+                                </div>
+                                
+                                <div class="background-details">
+                                    <div class="company-business-row">
+                                        <div class="detail-section">
+                                            <h4><i class="fas fa-building"></i> Company Overview</h4>
+                                            <div class="company-info">
+                                                <div class="info-row">
+                                                    <span class="info-label">Founded</span>
+                                                    <span class="info-value">1998</span>
+                                                </div>
+                                                <div class="info-row">
+                                                    <span class="info-label">Employees</span>
+                                                    <span class="info-value">1,200 People</span>
+                                                </div>
+                                                <div class="info-row">
+                                                    <span class="info-label">Capital</span>
+                                                    <span class="info-value">$500M</span>
+                                                </div>
+                                                <div class="info-row">
+                                                    <span class="info-label">Business Start</span>
+                                                    <span class="info-value">April 2025</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="detail-section">
+                                            <h4><i class="fas fa-industry"></i> Main Business</h4>
+                                            <div class="business-areas">
+                                                <div class="business-item">
+                                                    <i class="fas fa-microchip"></i>
+                                                    <span>Semiconductor Manufacturing</span>
+                                                </div>
+                                                <div class="business-item">
+                                                    <i class="fas fa-mobile-alt"></i>
+                                                    <span>Smartphone Components</span>
+                                                </div>
+                                                <div class="business-item">
+                                                    <i class="fas fa-laptop"></i>
+                                                    <span>PC Related Equipment</span>
+                                                </div>
+                                                <div class="business-item">
+                                                    <i class="fas fa-car"></i>
+                                                    <span>Automotive Electronics</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="background-stats">
+                                        <div class="stat-box">
+                                            <div class="stat-icon">
+                                                <i class="fas fa-chart-line"></i>
+                                            </div>
+                                            <div class="stat-info">
+                                                <span class="stat-number">$2.5M</span>
+                                                <span class="stat-label">Monthly Volume</span>
+                                            </div>
+                                        </div>
+                                        <div class="stat-box">
+                                            <div class="stat-icon">
+                                                <i class="fas fa-calendar-check"></i>
+                                            </div>
+                                            <div class="stat-info">
+                                                <span class="stat-number">5 Years</span>
+                                                <span class="stat-label">Business History</span>
+                                            </div>
+                                        </div>
+                                        <div class="stat-box">
+                                            <div class="stat-icon">
+                                                <i class="fas fa-star"></i>
+                                            </div>
+                                            <div class="stat-info">
+                                                <span class="stat-number">A+</span>
+                                                <span class="stat-label">Credit Rating</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="contact-info">
+                                        <h4><i class="fas fa-address-book"></i> Contact Information</h4>
+                                        <div class="contact-grid">
+                                            <div class="contact-item">
+                                                <i class="fas fa-user"></i>
+                                                <div class="contact-details">
+                                                    <span class="contact-label">Contact Person</span>
+                                                    <span class="contact-value">William Zhang</span>
+                                                </div>
+                                            </div>
+                                            <div class="contact-item">
+                                                <i class="fas fa-phone"></i>
+                                                <div class="contact-details">
+                                                    <span class="contact-label">Phone</span>
+                                                    <span class="contact-value">+86-21-5888-8888</span>
+                                                </div>
+                                            </div>
+                                            <div class="contact-item">
+                                                <i class="fas fa-envelope"></i>
+                                                <div class="contact-details">
+                                                    <span class="contact-label">Email</span>
+                                                    <span class="contact-value">zhang.wei@abc-corp.cn</span>
+                                                </div>
+                                            </div>
+                                            <div class="contact-item">
+                                                <i class="fas fa-map-marker-alt"></i>
+                                                <div class="contact-details">
+                                                    <span class="contact-label">Location</span>
+                                                    <span class="contact-value">Zhangjiang Hi-Tech Park, Pudong New Area, Shanghai</span>
+                                                </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <!-- 员工详情视图 -->
+            <main class="content staff-detail-view" style="display: none;">
+                <div class="content-header">
+                    <div class="header-left">
+                        <button class="btn-back" onclick="showStaffReport()">
+                            <i class="fas fa-arrow-left"></i>
+                            Back to Staff Report
+                        </button>
+                    </div>
+                    <h1 class="page-title" id="staffDetailTitle">Staff Detail</h1>
+                </div>
+
+                <!-- 员工信息卡片 -->
+                <div class="staff-detail-card">
+                    <div class="staff-detail-header">
+                        <div class="staff-detail-avatar">
+                            <img id="staffDetailAvatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120&h=120&fit=crop&crop=face" alt="Emma Thompson" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
+                        </div>
+                        <div class="staff-detail-info">
+                            <h2 id="staffDetailName" class="staff-detail-name">Emma Thompson</h2>
+                            <div class="staff-detail-details">
+                                <span id="staffDetailPosition">Project Manager</span> • 
+                                <span id="staffDetailDepartment">Supply Chain Management</span> • 
+                                <span id="staffDetailLocation">Shanghai</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 时间切换标签 -->
+                <div class="time-tabs">
+                    <button class="time-tab active" onclick="switchTimePeriod('daily')">
+                        <i class="fas fa-calendar-day"></i>
+                        Daily
+                    </button>
+                    <button class="time-tab" onclick="switchTimePeriod('weekly')">
+                        <i class="fas fa-calendar-week"></i>
+                        Weekly
+                    </button>
+                    <button class="time-tab" onclick="switchTimePeriod('monthly')">
+                        <i class="fas fa-calendar-alt"></i>
+                        Monthly
+                    </button>
+                </div>
+
+                <!-- 工作报告内容 -->
+                <div class="staff-report-content">
+                    <div class="report-sections">
+                        <!-- 第一列：Key Activities -->
+                        <div class="report-column">
+                            <div class="info-card card-activities">
+                                <div class="card-header">
+                                    <div class="card-title">
+                                        <i class="fas fa-clipboard-check"></i>
+                                        <span>Key Activities</span>
+                                    </div>
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <div class="card-content">
+                                    <div class="activities-list" id="keyActivitiesContent">
+                                        <div class="activity-item">
+                                            <div class="activity-icon">
+                                                <i class="fas fa-users"></i>
+                                            </div>
+                                            <div class="activity-content">
+                                                <div class="activity-title">Team Meeting</div>
+                                                <div class="activity-description">Conducted weekly team standup meeting with 8 team members</div>
+                                                <div class="activity-time">9:00 AM - 10:00 AM</div>
+                                            </div>
+                                        </div>
+                                        <div class="activity-item">
+                                            <div class="activity-icon">
+                                                <i class="fas fa-chart-line"></i>
+                                            </div>
+                                            <div class="activity-content">
+                                                <div class="activity-title">Project Review</div>
+                                                <div class="activity-description">Reviewed Q4 project progress and identified potential risks</div>
+                                                <div class="activity-time">2:00 PM - 3:30 PM</div>
+                                            </div>
+                                        </div>
+                                        <div class="activity-item">
+                                            <div class="activity-icon">
+                                                <i class="fas fa-file-alt"></i>
+                                            </div>
+                                            <div class="activity-content">
+                                                <div class="activity-title">Documentation Update</div>
+                                                <div class="activity-description">Updated project documentation and status reports</div>
+                                                <div class="activity-time">4:00 PM - 5:00 PM</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 第二列：Tasks -->
+                        <div class="report-column">
+                            <div class="info-card card-tasks">
+                                <div class="card-header">
+                                    <div class="card-title">
+                                        <i class="fas fa-tasks"></i>
+                                        <span>Tasks</span>
+                                    </div>
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <div class="card-content">
+                                    <div class="tasks-list" id="tasksContent">
+                                        <div class="task-item">
+                                            <div class="task-checkbox" onclick="toggleTask(this)"></div>
+                                            <div class="task-content">
+                                                <div class="task-title">Complete Q4 Budget Review</div>
+                                                <div class="task-description">Review and finalize Q4 project budget allocation</div>
+                                            </div>
+                                            <div class="task-priority high">high</div>
+                                        </div>
+                                        <div class="task-item">
+                                            <div class="task-checkbox checked" onclick="toggleTask(this)"></div>
+                                            <div class="task-content">
+                                                <div class="task-title">Prepare Client Presentation</div>
+                                                <div class="task-description">Create presentation slides for upcoming client meeting</div>
+                                            </div>
+                                            <div class="task-priority medium">medium</div>
+                                        </div>
+                                        <div class="task-item">
+                                            <div class="task-checkbox" onclick="toggleTask(this)"></div>
+                                            <div class="task-content">
+                                                <div class="task-title">Update Project Timeline</div>
+                                                <div class="task-description">Revise project timeline based on recent changes</div>
+                                            </div>
+                                            <div class="task-priority low">low</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 第三列：Future Action -->
+                        <div class="report-column">
+                            <div class="info-card card-future">
+                                <div class="card-header">
+                                    <div class="card-title">
+                                        <i class="fas fa-calendar-alt"></i>
+                                        <span>Future Action</span>
+                                    </div>
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <div class="card-content">
+                                    <div class="future-actions" id="futureActionsContent">
+                                        <div class="future-action-item">
+                                            <div class="future-action-icon">
+                                                <i class="fas fa-calendar-check"></i>
+                                            </div>
+                                            <div class="future-action-content">
+                                                <div class="future-action-title">Client Meeting Preparation</div>
+                                                <div class="future-action-description">Prepare comprehensive presentation for ABC Corporation meeting scheduled for next week</div>
+                                                <div class="future-action-deadline">Deadline: Dec 15, 2025</div>
+                                            </div>
+                                        </div>
+                                        <div class="future-action-item">
+                                            <div class="future-action-icon">
+                                                <i class="fas fa-chart-bar"></i>
+                                            </div>
+                                            <div class="future-action-content">
+                                                <div class="future-action-title">Q1 Planning Session</div>
+                                                <div class="future-action-description">Organize and lead Q1 2026 project planning session with stakeholders</div>
+                                                <div class="future-action-deadline">Deadline: Dec 20, 2025</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
